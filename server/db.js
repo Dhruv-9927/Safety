@@ -1,8 +1,24 @@
 const Database = require('better-sqlite3');
 const path = require('path');
+const fs = require('fs');
 
-const dbPath = path.join(__dirname, 'database.sqlite');
-const db = new Database(dbPath);
+let db;
+try {
+  const dbDir = process.env.VERCEL ? '/tmp' : __dirname;
+  const dbPath = path.join(dbDir, 'database.sqlite');
+
+  if (process.env.VERCEL && !fs.existsSync(dbPath)) {
+    const srcDb = path.join(__dirname, 'database.sqlite');
+    if (fs.existsSync(srcDb)) {
+      try { fs.copyFileSync(srcDb, dbPath); } catch (e) { /* ignore */ }
+    }
+  }
+
+  db = new Database(dbPath);
+} catch (e) {
+  console.warn('Falling back to in-memory SQLite database:', e);
+  db = new Database(':memory:');
+}
 
 // Initialize tables
 db.exec(`
