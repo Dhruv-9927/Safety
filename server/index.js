@@ -57,8 +57,12 @@ function shutdown() {
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server started. Listening on http://localhost:${PORT}`);
-  console.log(`Using database at ${db.name}`);
-});
+// Start server if not running in a serverless environment
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server started. Listening on http://localhost:${PORT}`);
+    console.log(`Using database at ${db.name}`);
+  });
+}
+
+module.exports = app;
