@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GARUDA — Autonomous Safe Navigation & Women Co-Walking Mesh</title>
+    
+    <!-- Mapbox GL JS -->
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.js"></script>
+    
+    <!-- Turf.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css?v=5.0">
+</head>
+<body>
+    <!-- Full-screen map container -->
+    <div id="map"></div>
+
+    <!-- =======================================================
+         GARUDA MINIMALIST APPLE/LINEAR GLASSMORPHISM LANDING MODAL
+         ======================================================= -->
+    <div id="garuda-split-portal" class="linear-landing-overlay">
+        <div class="linear-glass-card" id="linear-hero-card">
+            <!-- Top Shimmer Pill & City Switcher -->
+            <div class="linear-card-top">
+                <div class="linear-badge-pill">
+                    <span class="pill-sparkle">✨</span>
+                    <span>GARUDA HERWALK & AUTONOMOUS DEFENSE</span>
+                </div>
+
+                <div class="linear-city-group">
+                    <button type="button" class="linear-city-btn active" data-lng="78.3720" data-lat="17.4450" data-city="Hyderabad">
+                        📍 Hyderabad
+                    </button>
+                    <button type="button" class="linear-city-btn" data-lng="77.2090" data-lat="28.6139" data-city="New Delhi">
+                        📍 New Delhi
+                    </button>
+                    <button type="button" class="linear-city-btn" data-lng="77.5946" data-lat="12.9716" data-city="Bengaluru">
+                        📍 Bengaluru
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Headline & Intro -->
+            <div class="linear-hero-text">
+                <h1 class="linear-headline">Navigate the night with absolute confidence.</h1>
+                <p class="linear-subhead">
+                    Advanced urban safety routing with real-time street illumination scoring, verified women co-walking matching, and 24/7 safe haven corridors.
+                </p>
+            </div>
+
+            <!-- Split Content: Citizen Profile on Left, Feature Badges on Right -->
+            <div class="linear-content-split">
+                <!-- Left: Verified Identity Profile Selector -->
+                <div class="linear-auth-section">
+                    <div class="section-micro-label">SELECT VERIFIED DEMO IDENTITY</div>
+                    
+                    <div class="linear-profiles-stack">
+                        <button type="button" class="linear-profile-card active" data-name="Priya Sharma" data-role="Student" data-aadhaar="9876 5432 1098">
+                            <div class="profile-avatar">🎓</div>
+                            <div class="profile-info">
+                                <div class="profile-name">Priya Sharma</div>
+                                <div class="profile-meta">Student Pass • DL-IN-849201</div>
+                            </div>
+                            <div class="verified-check">✓ Verified</div>
+                        </button>
+
+                        <button type="button" class="linear-profile-card" data-name="Dr. Sneha Reddy" data-role="Doctor (Medical Escort)" data-aadhaar="8765 4321 0987">
+                            <div class="profile-avatar">🏥</div>
+                            <div class="profile-info">
+                                <div class="profile-name">Dr. Sneha Reddy</div>
+                                <div class="profile-meta">Medical Escort • DL-IN-928174</div>
+                            </div>
+                            <div class="verified-check">✓ Verified</div>
+                        </button>
+
+                        <button type="button" class="linear-profile-card" data-name="Ananya Iyer" data-role="Tech Professional" data-aadhaar="7654 3210 9876">
+                            <div class="profile-avatar">💻</div>
+                            <div class="profile-info">
+                                <div class="profile-name">Ananya Iyer</div>
+                                <div class="profile-meta">Tech Co-Walker • DL-IN-615243</div>
+                            </div>
+                            <div class="verified-check">✓ Verified</div>
+                        </button>
+                    </div>
+
+                    <div class="linear-primary-actions">
+                        <button class="btn-linear-primary" id="btn-portal-dive">
+                            <span>Launch Safe Navigation</span>
+                            <span class="btn-arrow-icon">→</span>
+                        </button>
+                        <button class="btn-linear-secondary" id="btn-portal-bypass">
+                            <span>Direct Map</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: 4 Capabilities Grid -->
+                <div class="linear-features-section">
+                    <div class="section-micro-label">CORE SAFETY CAPABILITIES</div>
+
+                    <div class="linear-features-grid">
+                        <div class="linear-feature-box">
+                            <div class="feat-header">
+                                <span class="feat-ico">👭</span>
+                                <strong>HerWalk Co-Walking</strong>
+                            </div>
+                            <p>Pairs verified women traveling along identical corridors with encrypted route sync.</p>
+                        </div>
+
+                        <div class="linear-feature-box">
+                            <div class="feat-header">
+                                <span class="feat-ico">💡</span>
+                                <strong>Dynamic Lighting</strong>
+                            </div>
+                            <p>Midnight illumination safety index dynamically weights optimal illuminated walkways.</p>
+                        </div>
+
+                        <div class="linear-feature-box">
+                            <div class="feat-header">
+                                <span class="feat-ico">📍</span>
+                                <strong>Anonymous Logs</strong>
+                            </div>
+                            <p>Crowdsourced discomfort tagging without the friction of filing police reports.</p>
+                        </div>
+
+                        <div class="linear-feature-box">
+                            <div class="feat-header">
+                                <span class="feat-ico">🏪</span>
+                                <strong>24/7 Safe Havens</strong>
+                            </div>
+                            <p>Corridor navigation connected with verified pharmacies, clinics & emergency posts.</p>
+                        </div>
+                    </div>
+
+                    <div class="linear-security-badge">
+                        <span class="security-lock-icon">🔒</span>
+                        <span>UIDAI DigiLocker Gateway • End-to-End Encrypted Routing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Bar with DigiLocker Badge & Replay Portal Button -->
+    <header class="header-bar garuda-header" id="garuda-main-header">
+        <div class="header-left-group">
+            <button class="btn-nav-home" id="btn-replay-portal" title="Open Landing Hero">
+                ✨ GARUDA Hub
+            </button>
+            <div class="header-title-box">
+                <h1>🦅 GARUDA</h1>
+                <p>Autonomous Safe Route & Women Co-Walking Mesh</p>
+            </div>
+        </div>
+        <div class="header-right-group" id="header-user-badge">
+            <!-- Populated dynamically by auth.js -->
+        </div>
+    </header>
+
+    <!-- Algorithm Execution HUD -->
+    <div class="algo-hud panel hidden" id="algo-hud">
+        <div class="algo-badge"><span class="pulse-dot"></span> PRIM'S ALGORITHM (MST)</div>
+        <div class="algo-title" id="algo-title">Constructing Spatial Graph Network...</div>
+        <div class="algo-progress">
+            <div class="progress-bar"><div class="fill bg-green" id="algo-bar" style="width: 0%;"></div></div>
+        </div>
+        <div class="algo-stats" id="algo-stats">Initializing vertices...</div>
+    </div>
+
+    <!-- Active Co-Walking Status HUD -->
+    <div class="cowalk-hud panel hidden" id="cowalk-active-hud">
+        <div class="cowalk-hud-content">
+            <div class="cowalk-hud-icon">👭</div>
+            <div class="cowalk-hud-text">
+                <div class="cowalk-hud-title">Co-Walking Active</div>
+                <div class="cowalk-hud-sub" id="cowalk-partner-name">Partner Name</div>
+                <div class="cowalk-hud-meeting" id="cowalk-meeting-text">Meet at: ...</div>
+            </div>
+            <button class="btn-secondary small" id="btn-cowalk-unpair" style="padding: 4px 8px; font-size: 0.75rem;">End Walk</button>
+        </div>
+    </div>
+
+    <!-- Search & Preference Panel -->
+    <div class="search-panel panel">
+        <div class="input-group">
+            <span class="icon">📍</span>
+            <input type="text" id="origin-input" placeholder="Start point (click map)">
+        </div>
+        <div class="input-group">
+            <span class="icon">🏁</span>
+            <input type="text" id="dest-input" placeholder="Destination (click map)">
+        </div>
+
+        <!-- Safety vs Speed Preference Pills -->
+        <div class="preference-group">
+            <label>Routing Priority:</label>
+            <div class="preference-pills">
+                <button class="pref-btn" data-pref="speed" title="Shortest travel time">⚡ Speed</button>
+                <button class="pref-btn active" data-pref="balanced" title="Balanced safety & distance">⚖️ Balanced</button>
+                <button class="pref-btn" data-pref="safety" title="Well-lit & guarded streets only">🛡️ Max Safety</button>
+            </div>
+        </div>
+
+        <!-- Optional Safe Havens Weaving (User Opt-in) -->
+        <div class="haven-option-group">
+            <label class="checkbox-container">
+                <input type="checkbox" id="toggle-safe-havens">
+                <span class="custom-checkbox"></span>
+                <span class="checkbox-label">🏪 Route via 24/7 Safe Havens (Optional)</span>
+            </label>
+            <div class="haven-subtypes hidden" id="haven-subtypes">
+                <span class="sub-chip active" data-type="police">👮 Police</span>
+                <span class="sub-chip active" data-type="pharmacy">💊 24/7 Pharmacy</span>
+                <span class="sub-chip active" data-type="metro">🚇 Metro Station</span>
+            </div>
+        </div>
+
+        <!-- Dedicated Medical Centre Toggle Chip -->
+        <div class="medical-option-group">
+            <label class="checkbox-container">
+                <input type="checkbox" id="toggle-medical-centre">
+                <span class="custom-checkbox medical-custom-checkbox"></span>
+                <span class="checkbox-label">🏥 Nearest Medical Centre</span>
+            </label>
+        </div>
+
+        <p class="hint">Click 2 points on the map to calculate routes</p>
+        <div class="button-group">
+            <button class="btn-primary" id="find-routes-btn">Find Safe Routes</button>
+            <button class="btn-secondary" id="clear-btn">Clear</button>
+        </div>
+        <div class="sim-group" style="margin-top: 10px;">
+            <button class="btn-primary small" id="btn-find-cowalker" style="width: 100%; background: linear-gradient(135deg, #EC4899, #8B5CF6); border: none; font-weight: 600; box-shadow: 0 0 15px rgba(236, 72, 153, 0.35);">
+                👭 Find Women Co-Walker
+            </button>
+            <button class="btn-secondary small" id="btn-simulate-walk" style="width: 100%; margin-top: 6px;">🚶 Simulate Walk & Breadcrumb Check-in</button>
+            <button class="btn-secondary small" id="btn-open-escorts" style="width: 100%; margin-top: 6px;">🤝 Verified Escort Network</button>
+        </div>
+    </div>
+
+    <!-- Explainability Panel -->
+    <div class="explainability-panel panel hidden" id="explainability-panel">
+        <h2>Route Safety Analysis</h2>
+        
+        <div class="safety-score-container">
+            <div class="safety-score" id="score-badge">--</div>
+            <p id="score-label">Overall Safety Score</p>
+        </div>
+        
+        <!-- Haven Telemetry -->
+        <div class="telemetry-badges">
+            <div class="telemetry-badge haven-badge" id="haven-telemetry" style="width: 100%;">
+                <span class="t-icon">🏪</span>
+                <span class="t-text" id="haven-count-text">Safe Havens: 0</span>
+            </div>
+        </div>
+
+        <!-- Feature 3 & 4: Illuminated Corridor & Terrain Incline Telemetry -->
+        <div class="telemetry-details" id="telemetry-details"></div>
+
+        <div class="signal-breakdown">
+            <h3>Signal Breakdown</h3>
+            <div class="stat-bar">
+                <span class="label" id="lighting-label">Lighting: --</span>
+                <div class="progress-bar"><div class="fill" id="lighting-bar" style="width: 0%;"></div></div>
+            </div>
+            <div class="stat-bar">
+                <span class="label" id="severity-label">Reports: --</span>
+                <div class="progress-bar"><div class="fill" id="severity-bar" style="width: 0%;"></div></div>
+            </div>
+            <div class="stat-bar">
+                <span class="label" id="signals-label">Signals: --</span>
+                <div class="progress-bar"><div class="fill" id="signals-bar" style="width: 0%;"></div></div>
+            </div>
+        </div>
+
+        <div class="confidence-section">
+            <h3>Data Confidence</h3>
+            <div id="confidence-indicator">
+                <div class="confidence-badge" id="confidence-badge">--</div>
+                <div class="progress-bar"><div class="fill" id="confidence-bar" style="width: 0%;"></div></div>
+                <p class="hint" id="confidence-reason">Waiting for data...</p>
+            </div>
+        </div>
+
+        <div class="route-comparison">
+            <h3>Corridor Comparison</h3>
+            <div class="cards-container">
+                <div class="route-card safest active">
+                    <h4>🛡️ Safest</h4>
+                    <p class="card-score" id="safest-score">Score: --</p>
+                    <p id="safest-details">-- min • -- km</p>
+                </div>
+                <div class="route-card fastest">
+                    <h4>⚡ Fastest</h4>
+                    <p class="card-score" id="fastest-score">Score: --</p>
+                    <p id="fastest-details">-- min • -- km</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="why-route">
+            <details open>
+                <summary>Why this route?</summary>
+                <p id="why-explanation">Select points to see real street safety analysis.</p>
+            </details>
+        </div>
+
+        <!-- Verified Escort Network Callout for Lower-Safety / Night Routes -->
+        <div class="escort-cta-section hidden" id="escort-cta-section" style="margin-top: 12px; background: rgba(255, 82, 82, 0.12); border: 1px solid rgba(255, 82, 82, 0.35); border-radius: 12px; padding: 12px; text-align: center;">
+            <div style="font-size: 0.82rem; font-weight: 600; color: var(--danger-red); margin-bottom: 4px;">
+                ⚠️ Lower-Safety Corridor Detected
+            </div>
+            <p style="font-size: 0.74rem; color: var(--text-gray); margin-bottom: 8px;">
+                Connect with a verified community walking companion or alert trusted contacts for this walk.
+            </p>
+            <button class="btn-primary small" id="btn-request-escort" style="width: 100%; font-size: 0.78rem; background: var(--danger-red);">
+                🤝 Request Walking Companion / Escort
+            </button>
+        </div>
+
+        <!-- 1-Tap Post Walk Prompt -->
+        <div class="post-walk-cta">
+            <button class="btn-secondary small" id="btn-open-pulse" style="width: 100%;">⭐ Rate Route Quality</button>
+        </div>
+    </div>
+
+    <!-- Glassmorphic Draggable Time Controller -->
+    <div class="time-controller-card" id="time-controller-widget">
+        <!-- Dynamic Time Header & Auto-Detect Badge -->
+        <div class="time-controller-header">
+            <div class="time-header-left">
+                <span id="current-time-display" class="time-display-text">--:-- --</span>
+                <span id="auto-time-badge" class="badge-auto-sync">Auto Hardware Sync</span>
+            </div>
+            <span id="time-bucket-name" class="time-bucket-badge">Night</span>
+        </div>
+
+        <!-- Draggable Native Range Slider -->
+        <div class="time-slider-wrapper">
+            <input
+                type="range"
+                id="time-range-slider"
+                min="0"
+                max="23"
+                step="1"
+                class="time-range-slider"
+            />
+        </div>
+
+        <!-- Discrete Bucket Labels -->
+        <div class="time-discrete-labels">
+            <span id="label-morning" class="bucket-label">Morning (6A)</span>
+            <span id="label-afternoon" class="bucket-label">Afternoon (12P)</span>
+            <span id="label-evening" class="bucket-label">Evening (5P)</span>
+            <span id="label-night" class="bucket-label">Night (9P)</span>
+        </div>
+    </div>
+
+    <!-- Map Legend -->
+    <div class="map-legend panel">
+        <div class="legend-item">
+            <div class="line green"></div>
+            <span>Safest Route</span>
+        </div>
+        <div class="legend-item">
+            <div class="line gray"></div>
+            <span>Alternative</span>
+        </div>
+        <div class="legend-item">
+            <span style="font-size: 14px; margin-right: 6px;">🏪</span>
+            <span>24/7 Safe Haven</span>
+        </div>
+        <div class="legend-item">
+            <span style="font-size: 14px; margin-right: 6px;">🏥</span>
+            <span>Medical Centre</span>
+        </div>
+        <div class="legend-item">
+            <div class="line" style="background: #FDE047; box-shadow: 0 0 8px #FDE047;"></div>
+            <span>Streetlight Glow</span>
+        </div>
+    </div>
+
+    <!-- Escort & Verified Companion Panel -->
+    <div class="escort-panel panel hidden" id="escort-panel" style="max-height: 85vh; overflow-y: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h2 style="margin: 0;">🤝 Verified Escort Network</h2>
+            <button class="btn-secondary small" id="btn-close-escort" style="padding: 2px 8px;">✕</button>
+        </div>
+        
+        <!-- Community Companion Service -->
+        <div class="companion-box" style="background: rgba(0, 230, 118, 0.08); border: 1px solid rgba(0, 230, 118, 0.25); border-radius: 10px; padding: 12px; margin-bottom: 14px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                <span style="font-size: 1.1rem;">🛡️</span>
+                <strong style="font-size: 0.84rem; color: var(--primary-green);">Community Walking Companion</strong>
+            </div>
+            <p style="font-size: 0.74rem; color: var(--text-gray); margin-bottom: 10px;">
+                Request a verified student/municipal safety volunteer to walk this corridor with you.
+            </p>
+            <button class="btn-primary small" id="btn-request-companion" style="width: 100%;">
+                👥 Request Nearby Companion (Free)
+            </button>
+            <button class="btn-secondary small" id="btn-find-cowalker-escort" style="width: 100%; margin-top: 8px; background: rgba(236, 72, 153, 0.15); border-color: rgba(236, 72, 153, 0.4); color: #F472B6;">
+                👭 Match Women Co-Walkers
+            </button>
+        </div>
+
+        <h3 style="font-size: 0.88rem; margin: 12px 0 6px;">📱 Trusted Emergency Contacts</h3>
+        <p class="hint" style="margin-bottom: 8px;">1-Tap Live Location & Safety Check-in Sharing</p>
+        <ul class="contact-list" id="contact-list"></ul>
+        <button class="btn-secondary" id="btn-add-contact" style="width: 100%; margin-top: 8px;">+ Add Trusted Contact</button>
+        <form id="add-contact-form" class="hidden" style="margin-top: 10px;">
+            <input type="text" placeholder="Contact Name" id="contact-name">
+            <input type="tel" placeholder="Phone / WhatsApp (+91...)" id="contact-phone">
+            <button class="btn-primary" type="submit" style="width: 100%; margin-top: 6px;">Save Contact</button>
+        </form>
+    </div>
+
+    <!-- Women Co-Walker Match Modal (HerWalk) -->
+    <div class="modal-backdrop hidden" id="cowalk-modal">
+        <div class="modal" style="max-width: 490px; width: 94%; max-height: 88vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 1.3rem;">👭</span>
+                    <h2 style="margin: 0; font-size: 1.15rem; background: linear-gradient(135deg, #EC4899, #A855F7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Women Co-Walker Match</h2>
+                </div>
+                <button class="btn-secondary small" id="cowalk-modal-close" style="padding: 2px 8px;">✕</button>
+            </div>
+            
+            <p style="font-size: 0.78rem; color: var(--text-gray); margin-bottom: 14px;">
+                Pair with verified women walking along your route corridor. Meet at a verified 24/7 Public Safe Haven midpoint.
+            </p>
+
+            <div id="cowalk-loading" class="autocomplete-loading hidden">
+                <span class="pulse-dot"></span> Searching active co-walkers heading your direction...
+            </div>
+
+            <div id="cowalk-matches-container" class="cowalk-list"></div>
+
+            <div id="cowalk-empty" class="hidden" style="text-align: center; padding: 24px 12px;">
+                <div style="font-size: 2rem; margin-bottom: 8px;">🚶‍♀️</div>
+                <p style="font-size: 0.86rem; color: var(--text-white); font-weight: 600;">No active co-walkers on this exact corridor right now</p>
+                <p style="font-size: 0.76rem; color: var(--text-gray); margin-top: 6px;">
+                    Your request is registered in the pool. We will notify you as soon as a verified walker enters your corridor.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post-Walk Micro-Pulse & Lux Telemetry Modal -->
+    <div class="modal-backdrop hidden" id="pulse-modal">
+        <div class="modal">
+            <h2>⭐ Post-Walk Micro-Pulse</h2>
+            <p class="location-display">How did your walk feel along this street?</p>
+            
+            <div class="pulse-options">
+                <button class="pulse-btn green" data-feel="safe">🟢 Felt Safe & Well-Lit</button>
+                <button class="pulse-btn amber" data-feel="dim">🟡 Dim / Few People</button>
+                <button class="pulse-btn red" data-feel="uncomfortable">🔴 Felt Uncomfortable</button>
+            </div>
+
+            <!-- Ambient Light Sensor Telemetry -->
+            <div class="lux-meter-box" style="margin-top: 16px; font-size: 0.82rem; color: var(--text-gray); background: rgba(255,255,255,0.04); padding: 10px 14px; border-radius: 8px;">
+                <span>📱 Ambient Light Sensor: </span>
+                <span id="lux-value" style="color: var(--primary-green); font-weight: bold;">Verifying ambient lux...</span>
+            </div>
+
+            <div class="button-group right" style="margin-top: 16px;">
+                <button class="btn-secondary" id="pulse-close-btn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breadcrumb Check-in Modal -->
+    <div class="modal-backdrop hidden" id="checkin-modal">
+        <div class="modal checkin-card">
+            <div style="font-size: 2.5rem; text-align: center; margin-bottom: 8px;">🛡️</div>
+            <h2 style="text-align: center;">Safety Check-In</h2>
+            <p style="text-align: center; color: var(--text-gray); font-size: 0.88rem; margin-bottom: 18px;">
+                We noticed you stopped near an unlit stretch. Are you okay?
+            </p>
+            <div class="button-group" style="flex-direction: column; gap: 8px;">
+                <button class="btn-primary" id="btn-checkin-safe">✅ I'm Safe (Dismiss)</button>
+                <button class="btn-danger" id="btn-checkin-alert">🚨 Alert Trusted Contacts Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report FAB -->
+    <button class="report-fab" id="report-fab" title="Report unsafe area">⚠️</button>
+
+    <!-- Report Modal -->
+    <div class="modal-backdrop hidden" id="report-modal">
+        <div class="modal">
+            <h2>Report Safety Concern</h2>
+            <p class="location-display">📍 <span id="report-location">Loading location...</span></p>
+            
+            <div class="picker-group">
+                <h3>Light Conditions</h3>
+                <div class="picker-buttons">
+                    <button class="picker-btn light-btn" data-value="well_lit">Well Lit 💡</button>
+                    <button class="picker-btn light-btn" data-value="dim">Dim 🔅</button>
+                    <button class="picker-btn light-btn" data-value="dark">Dark 🌑</button>
+                </div>
+            </div>
+
+            <div class="picker-group">
+                <h3>Severity</h3>
+                <div class="picker-buttons">
+                    <button class="picker-btn severity-btn" data-value="discomfort">Discomfort 😟</button>
+                    <button class="picker-btn severity-btn" data-value="incident">Incident ⚠️</button>
+                </div>
+            </div>
+
+            <textarea id="report-note" placeholder="Describe what made you feel unsafe... (Optional)"></textarea>
+
+            <div class="proof-tag" style="font-size: 0.76rem; color: var(--primary-green); margin-bottom: 12px;">
+                🔒 Proof-of-Walk Verified: Device GPS within 100m radius
+            </div>
+
+            <div class="button-group right">
+                <button class="btn-secondary" id="report-cancel">Cancel</button>
+                <button class="btn-primary" id="report-submit">Submit Anonymously</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sleek Floating Route Computation Pill (Non-blocking Glass HUD) -->
+    <div class="route-computing-pill hidden" id="scoring-overlay">
+        <div class="pill-radar-spinner"></div>
+        <div class="pill-text-block">
+            <div class="pill-main-text">
+                <span class="pill-spark">⚡</span>
+                <span class="pulsing-text">Analyzing Safe Corridors<span class="dots"></span></span>
+            </div>
+            <div class="scoring-sub" id="pill-sub-text">Scanning lighting, 24/7 havens & Prim's MST</div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts (with cache busting) -->
+    <script src="js/mapIntroEffects.js?v=5.1"></script>
+    <script src="js/auth.js?v=5.1"></script>
+    <script src="js/app.js?v=5.1"></script>
+    <script src="js/map.js?v=5.1"></script>
+    <script src="js/animation.js?v=5.1"></script>
+    <script src="js/scoring.js?v=5.1"></script>
+    <script src="js/explainability.js?v=5.1"></script>
+    <script src="js/confidence.js?v=5.1"></script>
+    <script src="js/themeHandler.js?v=5.1"></script>
+    <script src="js/timeToggle.js?v=5.1"></script>
+    <script src="js/report.js?v=5.1"></script>
+    <script src="js/escort.js?v=5.1"></script>
+    <script src="js/cowalk.js?v=5.1"></script>
+    <script src="js/graph.js?v=5.1"></script>
+    <script src="js/micropulse.js?v=5.1"></script>
+    <script src="js/simulation.js?v=5.1"></script>
+    <script src="js/routing.js?v=5.1"></script>
+</body>
+</html>
