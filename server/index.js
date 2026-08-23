@@ -57,12 +57,10 @@ function shutdown() {
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
 
-// Start standalone server when executed directly
-if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Server started. Listening on http://localhost:${PORT}`);
-    console.log(`Using database at ${db.name}`);
-  });
-}
+// Start standalone server
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server started. Listening on port ${PORT}`);
+  console.log(`Using database at ${db.name}`);
+});
 
 module.exports = app;
